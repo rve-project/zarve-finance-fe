@@ -17,6 +17,14 @@ const COL_NO_WIDTH = 40;
 const COL_DRIVER_WIDTH = 170;
 const COL_PLATE_WIDTH = 110;
 
+// On phones only NO + driver stay pinned (nopol gets `max-sm:!left-auto`), otherwise the three
+// pinned columns ate nearly the whole screen width.
+// A bare `width` is only a hint in table layout -- a long driver name widened its column past
+// the next column's `left`, leaving gaps the day cells showed through. Pin it exactly.
+function pinned(width: number, left: number) {
+  return { width, minWidth: width, maxWidth: width, left };
+}
+
 function currentMonth() {
   return new Date().toISOString().slice(0, 7);
 }
@@ -193,7 +201,7 @@ export default function RevenueRecapPage() {
         subtitle={t("revenueRecap.subtitle")}
       />
 
-      <div className="relative z-40 mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="relative z-40 mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <label className="text-sm">
           <span className="mb-1 block text-zinc-600">{t("revenueRecap.unitType")}</span>
           {categoriesError ? (
@@ -245,7 +253,7 @@ export default function RevenueRecapPage() {
           <button
             onClick={handleExport}
             disabled={exporting}
-            className="ml-auto flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 sm:ml-auto text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
           >
             <Download className="h-4 w-4" />
             {exporting ? t("revenueRecap.downloading") : t("revenueRecap.exportExcel")}
@@ -316,19 +324,19 @@ export default function RevenueRecapPage() {
                 <tr className="text-left text-zinc-600">
                   <th
                     className="sticky top-0 left-0 z-30 whitespace-nowrap border-b-2 border-emerald-500 bg-zinc-100 px-2 py-2.5 text-center font-semibold uppercase tracking-wide"
-                    style={{ width: COL_NO_WIDTH, left: 0 }}
+                    style={pinned(COL_NO_WIDTH, 0)}
                   >
                     {t("revenueRecap.colNo")}
                   </th>
                   <th
-                    className="sticky top-0 z-30 whitespace-nowrap border-b-2 border-emerald-500 bg-zinc-100 px-2 py-2.5 text-left font-semibold uppercase tracking-wide"
-                    style={{ width: COL_DRIVER_WIDTH, left: COL_NO_WIDTH }}
+                    className="sticky top-0 z-30 whitespace-nowrap border-b-2 border-emerald-500 bg-zinc-100 px-2 py-2.5 text-left font-semibold uppercase tracking-wide max-sm:border-r max-sm:border-r-zinc-300"
+                    style={pinned(COL_DRIVER_WIDTH, COL_NO_WIDTH)}
                   >
                     {t("revenueRecap.colDriverName")}
                   </th>
                   <th
-                    className="sticky top-0 z-30 whitespace-nowrap border-b-2 border-emerald-500 border-r border-r-zinc-300 bg-zinc-100 px-2 py-2.5 text-left font-semibold uppercase tracking-wide"
-                    style={{ width: COL_PLATE_WIDTH, left: COL_NO_WIDTH + COL_DRIVER_WIDTH }}
+                    className="sticky top-0 z-30 whitespace-nowrap border-b-2 border-emerald-500 border-r border-r-zinc-300 bg-zinc-100 px-2 py-2.5 text-left font-semibold uppercase tracking-wide max-sm:z-20 max-sm:!left-auto"
+                    style={pinned(COL_PLATE_WIDTH, COL_NO_WIDTH + COL_DRIVER_WIDTH)}
                   >
                     {t("revenueRecap.colPlate")}
                   </th>
@@ -350,24 +358,27 @@ export default function RevenueRecapPage() {
               </thead>
               <tbody>
                 {data.rows.map((r, i) => {
-                  const zebra = i % 2 === 0 ? "bg-white" : "bg-zinc-50/70";
+                  // Opaque on purpose: the sticky NO/driver/nopol cells reuse this, and a translucent
+                  // background let the day columns show through them when scrolled horizontally.
+                  const zebra = i % 2 === 0 ? "bg-white" : "bg-zinc-50";
                   return (
                     <tr key={`${r.vehiclePlate}-${i}`} className={clsx("group", zebra)}>
                       <td
                         className={clsx("sticky left-0 z-10 whitespace-nowrap border-b border-zinc-100 px-2 py-1.5 text-center text-zinc-500 group-hover:bg-emerald-50", zebra)}
-                        style={{ width: COL_NO_WIDTH, left: 0 }}
+                        style={pinned(COL_NO_WIDTH, 0)}
                       >
                         {i + 1}
                       </td>
                       <td
-                        className={clsx("sticky z-10 whitespace-nowrap border-b border-zinc-100 px-2 py-1.5 font-medium text-zinc-900 group-hover:bg-emerald-50", zebra)}
-                        style={{ width: COL_DRIVER_WIDTH, left: COL_NO_WIDTH }}
+                        className={clsx("sticky z-10 truncate whitespace-nowrap border-b border-zinc-100 px-2 py-1.5 font-medium text-zinc-900 group-hover:bg-emerald-50 max-sm:border-r max-sm:border-r-zinc-300", zebra)}
+                        style={pinned(COL_DRIVER_WIDTH, COL_NO_WIDTH)}
+                        title={r.driverName}
                       >
                         {r.driverName}
                       </td>
                       <td
-                        className={clsx("sticky z-10 whitespace-nowrap border-b border-r border-r-zinc-300 border-b-zinc-100 px-2 py-1.5 font-mono text-zinc-700 group-hover:bg-emerald-50", zebra)}
-                        style={{ width: COL_PLATE_WIDTH, left: COL_NO_WIDTH + COL_DRIVER_WIDTH }}
+                        className={clsx("sticky z-10 whitespace-nowrap border-b border-r border-r-zinc-300 border-b-zinc-100 px-2 py-1.5 font-mono text-zinc-700 group-hover:bg-emerald-50 max-sm:z-0 max-sm:!left-auto", zebra)}
+                        style={pinned(COL_PLATE_WIDTH, COL_NO_WIDTH + COL_DRIVER_WIDTH)}
                       >
                         {r.vehiclePlate}
                       </td>

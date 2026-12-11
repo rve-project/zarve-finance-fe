@@ -111,7 +111,7 @@ export function DatePicker({ value, onChange, disabled, maxDate, placeholder, cl
         onClick={toggleOpen}
         disabled={disabled}
         className={clsx(
-          "flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 shadow-sm transition-colors",
+          "flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 max-sm:w-full py-1.5 text-sm font-medium text-zinc-800 shadow-sm transition-colors",
           disabled ? "cursor-not-allowed opacity-60" : "hover:border-emerald-300 hover:bg-emerald-50"
         )}
       >

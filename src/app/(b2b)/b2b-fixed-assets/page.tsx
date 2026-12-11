@@ -737,13 +737,13 @@ export default function FixedAssetsPage() {
       />
 
       <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6">
-        <div className="mb-5 flex gap-1 border-b border-zinc-200">
+        <div className="mb-5 flex gap-1 overflow-x-auto border-b border-zinc-200">
           {tabs.map((tb) => (
             <button
               key={tb.key}
               type="button"
               onClick={() => setTab(tb.key)}
-              className={`border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
+              className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
                 tab === tb.key ? "border-emerald-600 text-emerald-700" : "border-transparent text-zinc-500 hover:text-zinc-800"
               }`}
             >

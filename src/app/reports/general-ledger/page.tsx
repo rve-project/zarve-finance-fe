@@ -106,7 +106,7 @@ function GeneralLedgerPageInner() {
     <div>
       <PageHeader title={t("generalLedger.title")} subtitle={t("generalLedger.subtitle")} action={<BusinessUnitToggle value={unit} onChange={setUnit} />} />
 
-      <div className="relative z-40 mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="relative z-40 mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <label className="text-sm">
           <span className="mb-1 block text-zinc-600">{t("generalLedger.accountLabel")}</span>
           <Dropdown
@@ -137,7 +137,7 @@ function GeneralLedgerPageInner() {
           <button
             onClick={handleExport}
             disabled={exporting}
-            className="ml-auto flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 sm:ml-auto text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
           >
             <Download className="h-4 w-4" />
             {exporting ? t("common.exporting") : t("common.exportExcel")}

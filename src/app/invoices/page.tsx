@@ -132,7 +132,7 @@ function InvoicesPageInner() {
     <div>
       <PageHeader title={t("invoices.title")} subtitle={t("invoices.subtitle")} />
 
-      <form onSubmit={handleFilterSubmit} className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <form onSubmit={handleFilterSubmit} className="mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <div className="text-sm">
           <span className="mb-1 block text-zinc-600">{t("invoices.searchLabel")}</span>
           <div className="relative">
@@ -141,7 +141,7 @@ function InvoicesPageInner() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder={t("invoices.searchPlaceholder")}
-              className="w-56 rounded-lg border border-zinc-200 py-1.5 pl-8 pr-3 text-sm"
+              className="w-full rounded-lg border border-zinc-200 sm:w-56 py-1.5 pl-8 pr-3 text-sm"
             />
           </div>
         </div>

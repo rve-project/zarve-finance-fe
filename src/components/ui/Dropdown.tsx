@@ -35,6 +35,20 @@ interface DropdownProps {
   clearable?: boolean;
 }
 
+const POPUP_HEIGHT = 288;
+
+// Viewport-relative coords for the fixed, portaled popup; flips upward when there isn't
+// room below so the list doesn't render half off-screen.
+function computeCoords(rect: DOMRect) {
+  const upward = window.innerHeight - rect.bottom < POPUP_HEIGHT && rect.top > POPUP_HEIGHT;
+  return {
+    top: upward ? null : rect.bottom + 8,
+    bottom: upward ? window.innerHeight - rect.top + 8 : null,
+    left: rect.left,
+    width: rect.width,
+  };
+}
+
 export function Dropdown({
   value,
   onChange,
@@ -68,15 +82,20 @@ export function Dropdown({
   }, [open]);
 
   useEffect(() => {
-    // The popup renders through a portal (see below) so it can float over a scrollable
-    // ancestor -- e.g. a table wrapped in overflow-x-auto, which used to clip the popup
-    // or force the table itself to grow a scrollbar just to fit it. A portaled popup is
-    // no longer inside that ancestor, so it can't track its own position automatically;
-    // closing on scroll/resize instead of trying to continuously reposition keeps this
-    // simple and avoids ever rendering it stale/misaligned.
+    // The popup is portaled (see below), so it can't follow its button on its own. It used to
+    // just close on any scroll/resize, but that fired the instant it opened: the auto-focused
+    // search input pops the mobile keyboard (resize on Android, page scroll on iOS), and the
+    // capture-phase listener also caught scrolls inside the popup itself. Reposition instead,
+    // and only close once the button has actually left the viewport.
     if (!open) return;
-    function handleScroll() {
-      setOpen(false);
+    function handleScroll(e: Event) {
+      if (e.target instanceof Node && popupRef.current?.contains(e.target)) return;
+      const rect = buttonRef.current?.getBoundingClientRect();
+      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) {
+        setOpen(false);
+        return;
+      }
+      setCoords(computeCoords(rect));
     }
     window.addEventListener("scroll", handleScroll, true);
     window.addEventListener("resize", handleScroll);
@@ -107,21 +126,7 @@ export function Dropdown({
   function toggleOpen() {
     if (isDisabled) return;
     if (!open && buttonRef.current) {
-      // Flip upward when there isn't enough room below -- otherwise the option list
-      // gets rendered half off-screen or over whatever's below.
-      const rect = buttonRef.current.getBoundingClientRect();
-      const POPUP_HEIGHT = 288;
-      const upward = window.innerHeight - rect.bottom < POPUP_HEIGHT && rect.top > POPUP_HEIGHT;
-      // Fixed-position coords (viewport-relative, same frame getBoundingClientRect
-      // already uses) computed once on open -- the popup portals to <body>, so it's
-      // positioned independently of whatever scrollable/clipping ancestor the button
-      // itself sits in (see the scroll-closes-the-popup effect above).
-      setCoords({
-        top: upward ? null : rect.bottom + 8,
-        bottom: upward ? window.innerHeight - rect.top + 8 : null,
-        left: rect.left,
-        width: rect.width,
-      });
+      setCoords(computeCoords(buttonRef.current.getBoundingClientRect()));
     }
     setOpen((o) => !o);
   }

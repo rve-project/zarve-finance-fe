@@ -82,7 +82,7 @@ export default function AgedReceivablesPage() {
         action={<BusinessUnitToggle value={unit} onChange={setUnit} />}
       />
 
-      <div className="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <label className="text-sm">
           <span className="mb-1 block text-zinc-600">{t("agedReceivables.asOfDate")}</span>
           <DatePicker value={asOf} onChange={setAsOf} maxDate={new Date().toISOString().slice(0, 10)} />
@@ -91,21 +91,21 @@ export default function AgedReceivablesPage() {
           <button
             type="button"
             onClick={() => setAsOfAndReload(today())}
-            className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50"
+            className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50 max-sm:flex-1"
           >
             {t("agedReceivables.quickToday")}
           </button>
           <button
             type="button"
             onClick={() => setAsOfAndReload(thisMonthPeriod().to)}
-            className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50"
+            className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50 max-sm:flex-1"
           >
             {t("agedReceivables.quickEndOfThisMonth")}
           </button>
           <button
             type="button"
             onClick={() => setAsOfAndReload(previousPeriod(thisMonthPeriod()).to)}
-            className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50"
+            className="rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-50 max-sm:flex-1"
           >
             {t("agedReceivables.quickEndOfLastMonth")}
           </button>
@@ -126,17 +126,17 @@ export default function AgedReceivablesPage() {
             <StatTile icon={AlertTriangle} iconClass="bg-amber-50 text-amber-600" label={t(BUCKET_LABEL_KEY.d1to30)} value={formatRupiah(data.totals.d1to30)} />
             <StatTile icon={AlertTriangle} iconClass="bg-orange-50 text-orange-600" label={t(BUCKET_LABEL_KEY.d31to60)} value={formatRupiah(data.totals.d31to60)} />
             <StatTile icon={AlertTriangle} iconClass="bg-red-50 text-red-600" label={t(BUCKET_LABEL_KEY.d61to90)} value={formatRupiah(data.totals.d61to90)} />
-            <StatTile icon={AlertTriangle} iconClass="bg-red-100 text-red-700" label={t(BUCKET_LABEL_KEY.d90plus)} value={formatRupiah(data.totals.d90plus)} />
+            <StatTile className="col-span-2 sm:col-span-1" icon={AlertTriangle} iconClass="bg-red-100 text-red-700" label={t(BUCKET_LABEL_KEY.d90plus)} value={formatRupiah(data.totals.d90plus)} />
           </div>
 
-          <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+          <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("agedReceivables.searchPlaceholder")}
-                className="w-56 rounded-lg border border-zinc-200 py-2 pl-8 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                className="w-full rounded-lg border border-zinc-200 sm:w-56 py-2 pl-8 pr-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">

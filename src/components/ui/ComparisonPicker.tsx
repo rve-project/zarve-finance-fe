@@ -44,7 +44,7 @@ export function ComparisonPicker({ value, onChange, disabled }: ComparisonPicker
         onClick={() => !disabled && setOpen((o) => !o)}
         disabled={disabled}
         className={clsx(
-          "flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-sm font-medium shadow-sm transition-colors",
+          "flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 max-sm:w-full py-1.5 text-sm font-medium shadow-sm transition-colors",
           value.type === "none"
             ? "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
             : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100",

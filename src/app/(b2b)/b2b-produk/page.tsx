@@ -178,7 +178,7 @@ function ProductListTab({
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="relative w-full max-w-xs">
+        <div className="relative w-full sm:max-w-xs">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             value={search}
@@ -194,7 +194,7 @@ function ProductListTab({
           {t("produk.showArchived")}
         </label>
 
-        <div className="ml-auto flex gap-2">
+        <div className="flex gap-2 max-sm:w-full max-sm:[&>*]:flex-1 sm:ml-auto">
           <button type="button" onClick={onOpenCategoryModal} className="rounded-lg border border-zinc-200 bg-white px-4 py-1.5 text-sm font-semibold text-emerald-600 hover:bg-emerald-50">
             {t("produk.manageCategories")}
           </button>
@@ -415,7 +415,7 @@ function WarehouseListTab() {
           {t("produk.warehouse.showArchived")}
         </label>
 
-        <div className="relative ml-auto w-full max-w-xs">
+        <div className="relative w-full sm:ml-auto sm:max-w-xs">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <input
             value={search}

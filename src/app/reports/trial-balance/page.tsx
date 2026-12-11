@@ -90,7 +90,7 @@ export default function TrialBalancePage() {
     <div>
       <PageHeader title={t("nav.trialBalance")} subtitle={t("trialBalance.subtitle")} action={<ReportUnitToggle value={unit} onChange={setUnit} />} />
 
-      <div className="relative z-40 mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="relative z-40 mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <PeriodPicker value={period} onChange={setPeriod} />
         <ComparisonPicker value={comparison} onChange={setComparison} />
         <button
@@ -104,7 +104,7 @@ export default function TrialBalancePage() {
           <button
             onClick={handleExport}
             disabled={exporting}
-            className="ml-auto flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 sm:ml-auto text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
           >
             <Download className="h-4 w-4" />
             {exporting ? t("common.exporting") : t("common.exportExcel")}
@@ -144,7 +144,7 @@ export default function TrialBalancePage() {
                 <BarChart data={top} layout="vertical" margin={{ left: 8, right: 24, top: 4, bottom: 0 }}>
                   <CartesianGrid stroke="#f0efec" horizontal={false} />
                   <XAxis type="number" tick={{ fontSize: 11, fill: "#a1a1aa" }} axisLine={false} tickLine={false} tickFormatter={axisTick} />
-                  <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fill: "#52514e" }} axisLine={false} tickLine={false} width={160} />
+                  <YAxis dataKey="name" type="category" tick={{ fontSize: 11, fill: "#52514e" }} axisLine={false} tickLine={false} width={160} tickFormatter={(v: string) => (v.length > 20 ? `${v.slice(0, 19)}…` : v)} />
                   <Tooltip content={<ChartTooltip formatter={(v: number) => formatRupiah(v)} />} />
                   <Bar dataKey="value" radius={[0, 4, 4, 0]} maxBarSize={18}>
                     {top.map((row, i) => (

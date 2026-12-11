@@ -147,7 +147,7 @@ export default function ReconciliationPage() {
         <StatTile icon={Wallet} iconClass="bg-amber-50 text-amber-600" label={t("reconciliation.statTotalAmount")} value={formatRupiah(totalAmount)} />
       </div>
 
-      <div className="relative z-40 mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="relative z-40 mb-4 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <label className="text-sm">
           <span className="mb-1 block text-zinc-600">{t("reconciliation.targetAccount")}</span>
           <Dropdown

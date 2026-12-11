@@ -191,7 +191,7 @@ export default function BalanceSheetPage() {
     <div>
       <PageHeader title={t("balanceSheet.title")} subtitle={t("balanceSheet.subtitle")} action={<ReportUnitToggle value={unit} onChange={setUnit} />} />
 
-      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <PeriodPicker value={period} onChange={setPeriod} />
         <ComparisonPicker value={comparison} onChange={setComparison} />
         <button
@@ -205,7 +205,7 @@ export default function BalanceSheetPage() {
           <button
             onClick={handleExport}
             disabled={exporting}
-            className="ml-auto flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 sm:ml-auto text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60"
           >
             <Download className="h-4 w-4" />
             {exporting ? t("common.exporting") : t("common.exportExcel")}

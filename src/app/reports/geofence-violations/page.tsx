@@ -55,7 +55,7 @@ export default function GeofenceViolationsPage() {
         subtitle={t("geofenceViolations.subtitle")}
       />
 
-      <div className="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-zinc-200 bg-white p-4 max-sm:[&>*]:w-full">
         <label className="text-sm">
           <span className="mb-1 block text-zinc-600">{t("geofenceViolations.from")}</span>
           <DatePicker value={range.from} onChange={(v) => setRange((r) => ({ ...r, from: v }))} />

@@ -9,6 +9,7 @@ export function StatTile({
   valueClass,
   delta,
   deltaGoodDirection = "up",
+  className,
 }: {
   icon: LucideIcon;
   iconClass: string;
@@ -19,12 +20,13 @@ export function StatTile({
   delta?: number;
   /** Whether a rising value is the desirable direction (income) or not (expense) -- flips the red/green mapping. */
   deltaGoodDirection?: "up" | "down";
+  className?: string;
 }) {
   const isUp = (delta ?? 0) >= 0;
   const isGood = delta === undefined ? null : deltaGoodDirection === "up" ? isUp : !isUp;
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-3.5 sm:p-5">
+    <div className={`rounded-xl border border-zinc-200 bg-white p-3.5 sm:p-5 ${className ?? ""}`}>
       <div className="flex items-start justify-between">
         <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg sm:mb-3 sm:h-9 sm:w-9 ${iconClass}`}>
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
